@@ -19,7 +19,7 @@ export const CollabRoomControls = (props: CollabRoomControlsProps) => {
   }
 
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-col gap-2">
       <Button
         leftIcon={<Share />}
         type="button"

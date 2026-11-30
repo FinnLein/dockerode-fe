@@ -1,17 +1,24 @@
 "use client"
 
+import { RoomRole } from "@/src/entities/rooms/model/types/rooms"
 import { Card } from "@/src/shared/components/ui/card"
 import { Text } from "@/src/shared/components/ui/text"
-import Image from "next/image"
 import { useRef } from "react"
 import { MOCK_USERS, USE_MOCK_USERS } from "../model/constants/mock"
 import { useAwarenessUsers } from "../model/hooks/useAwarenessUsers"
 import { useVisibleAvatarsCount } from "../model/hooks/useVisibleAvatarsCount"
+import { ParticipantAvatarItem } from "./ParticipantAvatarItem"
 
-const AwarenessBar = () => {
-  const users = useAwarenessUsers()
+interface AwarenessBarProps {
+  roomId: string
+  isOwner: boolean
+  role?: RoomRole | null
+}
+
+const AwarenessBar = ({ roomId, isOwner, role }: AwarenessBarProps) => {
+  const users = useAwarenessUsers(role)
   const containerRef = useRef<HTMLDivElement>(null)
-  const displayUsers = USE_MOCK_USERS ? [...users, ...MOCK_USERS] : users
+  const displayUsers = !USE_MOCK_USERS ? [...users, ...MOCK_USERS] : users
 
   const { hiddenLeftCount, hiddenRightCount } = useVisibleAvatarsCount(
     containerRef,
@@ -68,28 +75,12 @@ const AwarenessBar = () => {
       )}
 
       {displayUsers.map((participant) => (
-        <div
-          data-user-id={participant.id}
+        <ParticipantAvatarItem
           key={participant.id}
-          title={participant.name}
-          style={{
-            borderColor: participant.color ?? "transparent",
-          }}
-          className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 bg-muted text-xs font-medium ring-2 ring-background"
-        >
-          {participant.avatarUrl ? (
-            <Image
-              src={participant.avatarUrl}
-              alt={participant.name ?? "User avatar"}
-              width={32}
-              height={32}
-              unoptimized
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <Text as="span">{participant.name?.[0]?.toUpperCase() ?? "?"}</Text>
-          )}
-        </div>
+          participant={participant}
+          roomId={roomId}
+          isOwner={isOwner}
+        />
       ))}
 
       {hiddenRightCount > 0 && (

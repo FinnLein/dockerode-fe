@@ -2,17 +2,22 @@
 
 import { Language } from "@/src/entities/tasks/model/types/tasks"
 import { Button } from "@/src/shared/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/src/shared/components/ui/dropdown-menu"
 import { Text } from "@/src/shared/components/ui/text"
-import { Play } from "lucide-react"
+import { EllipsisVertical, Play } from "lucide-react"
 import { useCollabSync } from "../model/hooks/useCollabSync"
 import { useEvalTask } from "../model/hooks/useEvalTask"
 import { useLeaveRoom } from "../model/hooks/useLeaveRoom"
 import { useShareRoom } from "../model/hooks/useShareRoom"
 import { useTaskLanguage } from "../model/hooks/useTaskLanguage"
 import { EvalTaskCollabProps } from "../model/types/EvalTaskCollabProps"
+import { AwarenessBar } from "./AwarenessBar"
 import { CollabRoomControls } from "./CollabRoomControls"
 import { TaskEditor } from "./TaskEditor"
-import { AwarenessBar } from "./AwarenessBar"
 
 const EvalTaskCollab = (props: EvalTaskCollabProps) => {
   const {
@@ -30,11 +35,12 @@ const EvalTaskCollab = (props: EvalTaskCollabProps) => {
     initialCode,
   })
 
-  const { ytext, awareness, isReady } = useCollabSync({
-    taskId,
-    selectedLang,
-    setCode,
-  })
+  const { ytext, awareness, isReady, isReadOnly, isOwner, role } =
+    useCollabSync({
+      taskId,
+      selectedLang,
+      setCode,
+    })
 
   const { currentLang, handleLangChange } = useTaskLanguage({
     localLang: selectedLang,
@@ -56,16 +62,26 @@ const EvalTaskCollab = (props: EvalTaskCollabProps) => {
     onRunCollab({ roomId, testCases })
   }
 
+  const roomControlsMenu = (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<EllipsisVertical className="h-5 w-5 shrink-0" />}
+      />
+      <DropdownMenuContent side="bottom" align="end" className="min-w-50">
+        <CollabRoomControls
+          roomId={roomId}
+          isPending={false}
+          onCreate={() => {}}
+          onLeave={leaveRoom}
+          onShare={shareRoom}
+        />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+
   return (
     <div className="flex w-full flex-col gap-2">
-      <AwarenessBar />
-      <CollabRoomControls
-        roomId={roomId}
-        isPending={false}
-        onCreate={() => {}}
-        onLeave={leaveRoom}
-        onShare={shareRoom}
-      />
+      <AwarenessBar roomId={roomId} isOwner={isOwner} role={role} />
       <TaskEditor
         ytext={ytext}
         awareness={awareness}
@@ -74,7 +90,10 @@ const EvalTaskCollab = (props: EvalTaskCollabProps) => {
         language={language}
         currentLang={currentLang as Language}
         onLangChange={handleLangChange}
+        roomControls={roomControlsMenu}
+        isReadOnly={isReadOnly}
       />
+
       <Button
         leftIcon={<Play />}
         disabled={isCollabRunning}
