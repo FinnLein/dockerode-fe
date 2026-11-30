@@ -169,6 +169,29 @@
         "tags": ["Rooms"]
       }
     },
+    "/rooms/members/{userId}/role": {
+      "patch": {
+        "operationId": "RoomsMembersController_updateMemberRole",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateMemberRoleDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["RoomsMembers"]
+      }
+    },
     "/users/profile": {
       "get": {
         "operationId": "UsersController_getProfile",
@@ -222,6 +245,14 @@
       "post": {
         "operationId": "AuthController_loginAsGuest",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GuestLoginDto" }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "",
@@ -511,6 +542,14 @@
         },
         "required": ["id", "taskId", "userId", "createdAt", "updatedAt"]
       },
+      "UpdateMemberRoleDto": {
+        "type": "object",
+        "properties": {
+          "roomId": { "type": "string", "format": "uuid" },
+          "role": { "type": "string", "enum": ["owner", "suggestor", "editor"] }
+        },
+        "required": ["roomId", "role"]
+      },
       "UserRole": {
         "type": "string",
         "enum": ["user", "admin", "guest"],
@@ -563,6 +602,12 @@
           "password": { "type": "string" }
         },
         "required": ["email", "password"]
+      },
+      "GuestLoginDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 32 }
+        }
       },
       "GuestUserDto": {
         "type": "object",

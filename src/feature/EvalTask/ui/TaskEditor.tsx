@@ -21,6 +21,8 @@ const TaskEditor = (props: TaskEditorProps) => {
     language,
     currentLang,
     onLangChange,
+    roomControls,
+    isReadOnly,
   } = props
 
   const languageLabels: Record<Language, string> = {
@@ -31,21 +33,25 @@ const TaskEditor = (props: TaskEditorProps) => {
 
   return (
     <>
-      <Select
-        value={languageLabels[currentLang]}
-        onValueChange={(val) => onLangChange(val as Language)}
-      >
-        <SelectTrigger className="w-full">
-          <SelectValue placeholder="Выберите язык" />
-        </SelectTrigger>
-        <SelectContent>
-          {language.map((lang) => (
-            <SelectItem key={lang} value={lang}>
-              {languageLabels[lang]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <div className="flex items-center justify-between gap-2">
+        <Select
+          value={languageLabels[currentLang]}
+          onValueChange={(val) => onLangChange(val as Language)}
+        >
+          <SelectTrigger className="min-w-0 flex-1">
+            <SelectValue placeholder="Выберите язык" />
+          </SelectTrigger>
+          <SelectContent>
+            {language.map((lang) => (
+              <SelectItem key={lang} value={lang}>
+                {languageLabels[lang]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {roomControls}
+      </div>
 
       {ytext ? (
         <CollabMonacoEditor
@@ -53,6 +59,7 @@ const TaskEditor = (props: TaskEditorProps) => {
           awareness={awareness}
           language={currentLang}
           height="60vh"
+          readOnly={isReadOnly}
         />
       ) : (
         <MonacoEditor

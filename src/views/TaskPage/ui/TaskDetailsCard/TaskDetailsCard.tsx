@@ -47,7 +47,7 @@ const TaskDetailsCard = ({
             </Badge>
           ))}
         </CardHeader>
-        <CardContent className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        <CardContent className="custom-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-3">
           {descriptionHtml && <TiptapViewer content={descriptionHtml} />}
           {isProcessing && <TaskProcessing isPending={isProcessing} />}
           <TaskTestList messages={messages} />

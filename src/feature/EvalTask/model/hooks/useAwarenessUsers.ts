@@ -1,10 +1,11 @@
+import { RoomRole } from "@/src/entities/rooms/model/types/rooms"
 import { useHocuspocusProvider } from "@hocuspocus/provider-react"
 import { useEffect, useState } from "react"
 import { useAuth } from "../../../Auth/model/useAuth"
 import { getUserAwarenessColor } from "../lib/getUserAwarenessColor"
 import { AwarenessUser } from "../types/awareness"
 
-export const useAwarenessUsers = () => {
+export const useAwarenessUsers = (role?: RoomRole | null) => {
   const [users, setUsers] = useState<AwarenessUser[]>([])
   const { user } = useAuth()
   const provider = useHocuspocusProvider()
@@ -19,8 +20,9 @@ export const useAwarenessUsers = () => {
       name: user.name,
       avatarUrl: user.avatarUrl,
       color,
+      role,
     })
-  }, [provider, user?.id, user?.name, user?.avatarUrl])
+  }, [provider, user?.id, user?.name, user?.avatarUrl, role])
 
   useEffect(() => {
     const awareness = provider?.awareness
