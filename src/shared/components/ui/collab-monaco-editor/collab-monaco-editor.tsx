@@ -38,7 +38,7 @@ const EditorCore = ({
   const bindingRef = useRef<MonacoBinding | null>(null)
 
   useMonacoCursors(awareness)
-  useHideCursorOnLeave(editorRef, awareness)
+  useHideCursorOnLeave(editorRef, awareness, isEditorReady)
 
   const handleBeforeMount: BeforeMount = (monaco) => {
     monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({

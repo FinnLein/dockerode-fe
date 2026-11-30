@@ -4,12 +4,13 @@ import { Awareness } from "y-protocols/awareness.js"
 
 const useHideCursorOnLeave = (
   editorRef: RefObject<MonacoEditorType.IStandaloneCodeEditor | null>,
-  awareness: Awareness | null
+  awareness: Awareness | null,
+  isEditorReady: boolean
 ) => {
   useEffect(() => {
     const editor = editorRef.current
 
-    if (!awareness || !editor) return
+    if (!isEditorReady || !awareness || !editor) return
 
     const hideCursor = () => {
       awareness.setLocalStateField("selection", null)
@@ -30,7 +31,7 @@ const useHideCursorOnLeave = (
       sub.dispose()
       document.removeEventListener("touchstart", handleTouchStart)
     }
-  }, [awareness, editorRef])
+  }, [awareness, editorRef, isEditorReady])
 }
 
 export { useHideCursorOnLeave }
