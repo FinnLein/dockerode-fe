@@ -1,3 +1,5 @@
+"use client"
+
 import { EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 
@@ -9,7 +11,11 @@ const TiptapViewer = ({ content }: { content: string }) => {
     immediatelyRender: false,
   })
 
-  return <EditorContent editor={editor} />
+  return (
+    <div className="prose-shadcn prose max-w-none">
+      <EditorContent editor={editor} />
+    </div>
+  )
 }
 
 export { TiptapViewer }
